@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.28)
+project(zl69_emulator LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+add_executable(zl69 src/main.cpp)
+
+target_sources(zl69
+    PUBLIC
+        FILE_SET CXX_MODULES
+        FILES
+            src/Core/config.cppm
+            src/Core/opcodes.cppm
+            src/Core/machine.cppm
+            src/Compiler/assembler.cppm
+            src/Compiler/executor.cppm
+            src/Data/math.cppm
+            src/Data/data.cppm
+            src/Text/show.cppm
+)
