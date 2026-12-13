@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emulador ZL-69 - Máquina RPN Programable</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="machine-container">
+    <!-- PANEL IZQUIERDO: CALCULADORA HARDWARE -->
+    <div class="panel">
+        <div class="header">
+            <span class="brand">ZL-69 SCIENTIFIC RPN</span>
+            <span class="status-badge" id="statusBadge">READY</span>
+        </div>
+
+        <!-- Pantalla de 4 registros (T, Z, Y, X) -->
+        <div class="display" id="displayBox">
+            <div class="stack-row"><span class="stack-label">T:</span><span id="regT">---</span></div>
+            <div class="stack-row"><span class="stack-label">Z:</span><span id="regZ">---</span></div>
+            <div class="stack-row"><span class="stack-label">Y:</span><span id="regY">---</span></div>
+            <div class="stack-row x-reg"><span class="stack-label">X:</span><span id="regX">0</span></div>
+        </div>
+
+        <div class="info-bar">
+            <span>SP: <strong id="spView">-1</strong> / 255</span>
+            <span>PC: <strong id="pcVal">0x000</strong></span>
+            <span>MEM: <strong id="memUsed">0</strong> / 4096 B</span>
+        </div>
+
+        <!-- Teclado Científico y de Control -->
+        <div class="keypad">
+            <!-- Fila 1: Funciones matemáticas -->
+            <button type="button" class="func" data-op="SIN">SIN</button>
+            <button type="button" class="func" data-op="COS">COS</button>
+            <button type="button" class="func" data-op="EXP">EXP</button>
+            <button type="button" class="func" data-op="LOG">LOG</button>
+
+            <!-- Fila 2: Control de pila -->
+            <button type="button" class="action" id="btnClr">CLR</button>
+            <button type="button" class="action" data-op="POP">POP</button>
+            <button type="button" class="action" id="btnSwap">SWAP</button>
+            <button type="button" class="operator" data-op="DIV">/</button>
+
+            <!-- Fila 3 -->
+            <button type="button" data-digit="7">7</button>
+            <button type="button" data-digit="8">8</button>
+            <button type="button" data-digit="9">9</button>
+            <button type="button" class="operator" data-op="MUL">*</button>
+
+            <!-- Fila 4 -->
+            <button type="button" data-digit="4">4</button>
+            <button type="button" data-digit="5">5</button>
+            <button type="button" data-digit="6">6</button>
+            <button type="button" class="operator" data-op="SUB">-</button>
+
+            <!-- Fila 5 -->
+            <button type="button" data-digit="1">1</button>
+            <button type="button" data-digit="2">2</button>
+            <button type="button" data-digit="3">3</button>
+            <button type="button" class="operator" data-op="ADD">+</button>
+
+            <!-- Fila 6 -->
+            <button type="button" data-digit="0">0</button>
+            <button type="button" data-digit=".">.</button>
+            <button type="button" class="func" data-op="CHS">CHS</button>
+            <button type="button" class="enter" id="btnEnter">ENTER</button>
+        </div>
+    </div>
+
+    <!-- PANEL DERECHO: ENSAMBLADOR, 4K ROM Y REGISTROS R00-R1F -->
+    <div class="panel editor-section">
+        <div class="header">
+            <span class="brand">ENSAMBLADOR &amp; MEMORIA 4K</span>
+            <select id="presetSelect" class="preset-select">
+                <option value="quadratic">Ejemplo: Hipotenusa</option>
+                <option value="factorial">Ejemplo: Factorial (Bucles)</option>
+                <option value="subroutine">Ejemplo: Subrutina GSB/RTN</option>
+                <option value="error_test">Test: Errores de Máquina</option>
+            </select>
+        </div>
+
+        <textarea id="codeArea" spellcheck="false" placeholder="Escribe tu código ensamblador ZL-69 aquí..."></textarea>
+
+        <div class="asm-log" id="asmLog">Listo para ensamblar.</div>
+
+        <div class="asm-controls">
+            <button type="button" class="action" id="btnAssemble">ENSAMBLAR</button>
+            <button type="button" class="run-btn" id="btnRun">RUN</button>
+            <button type="button" class="action" id="btnStep">STEP</button>
+            <button type="button" class="action" id="btnResetPc">RESET PC</button>
+        </div>
+
+        <div class="registers-box">
+            <div class="registers-title">
+                <span>REGISTROS DE DATOS (R00 - R1F)</span>
+                <span>32 x Float64</span>
+            </div>
+            <div class="registers-grid" id="registersGrid"></div>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="js/ui.js"></script>
+</body>
+</html>
